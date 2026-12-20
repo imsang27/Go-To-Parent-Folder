@@ -108,7 +108,6 @@ def reorganize_folders(base_path, keep_single_file_folder=True):
     except Exception as e:
         print(f"작업 중 예외 발생: {e}")
 
-
 if __name__ == "__main__":
     base_directory = input("작업할 최상위 폴더 경로를 입력하세요: ").strip()
     if os.path.exists(base_directory) and os.path.isdir(base_directory):
