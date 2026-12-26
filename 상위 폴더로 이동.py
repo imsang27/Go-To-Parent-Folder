@@ -39,11 +39,22 @@ def reorganize_folders(base_path, keep_single_file_folder=True):
                 print(f"  품번 폴더 처리 시작: {item_folder}")
                 artworks = [f for f in os.listdir(item_path) if os.path.isfile(os.path.join(item_path, f))]
 
-                if len(artworks) == 1 and not keep_single_file_folder:
+                if len(artworks) == 1 and keep_single_file_folder:
+                    print(f"  파일이 하나라 그대로 둠: {item_folder}")
+                    continue
+
+                if len(artworks) == 1:
                     single_file = artworks[0]
                     single_file_path = os.path.join(item_path, single_file)
                     new_file_name = f"{item_folder}-{single_file}"
                     new_file_path = os.path.join(artist_path, new_file_name)
+
+                    # 같은 이름이 이미 있으면 덮어쓰지 않도록 번호를 붙인다
+                    name, extension = os.path.splitext(new_file_name)
+                    counter = 1
+                    while os.path.exists(new_file_path):
+                        new_file_path = os.path.join(artist_path, f"{name}_{counter}{extension}")
+                        counter += 1
 
                     try:
                         shutil.move(single_file_path, new_file_path)
